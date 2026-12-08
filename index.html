@@ -250,6 +250,29 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  .ther summary{gap:12px}.ther summary .ic{width:38px;height:38px}.ther summary .ic svg{width:20px;height:20px}
  .hero{min-height:640px}
 }
+
+/* Móvil: carruseles deslizables */
+.ther-m,.swipe-hint{display:none}
+@media(max-width:760px){
+ html.js-cards .ther{display:none}
+ html.js-cards .ther-m{display:flex}
+ .ther-m{gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 18px;scrollbar-width:none;align-items:flex-start}
+ .ther-m::-webkit-scrollbar,.sess::-webkit-scrollbar{display:none}
+ .tcard{flex:0 0 84%;scroll-snap-align:center;background:light-dark(#FBEFE6,#3A2E3A);border-radius:24px;overflow:hidden}
+ .tcard>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+ .tcard .tc-in{padding:18px 20px 8px}
+ .tcard h3{font-size:24px;margin:0}
+ .tcard .sub{display:block;font-size:15px;color:var(--soft);margin:4px 0 6px}
+ .tcard details summary{min-height:44px;justify-content:flex-start;gap:8px;color:var(--clay);font-weight:500}
+ .tcard details summary::after{content:"";}
+ .tcard details summary .more::after{content:" +"}
+ .tcard details[open] summary .more::after{content:" −"}
+ .tcard details>div{padding:2px 0 12px}
+ .tcard details>div p{font-size:16px}
+ .swipe-hint{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin:-4px 0 14px}
+ .sess-l .sess,.sess{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px calc(-1*max(5vw,18px)) 0;padding:0 max(5vw,18px) 8px;scrollbar-width:none}
+ .sess .step{flex:0 0 72%;scroll-snap-align:start;background:light-dark(#FBEFE6,#3A2E3A);border-radius:22px;border-top:0;padding:20px}
+}
 </style>
 </head>
 <body>
@@ -349,6 +372,8 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
   <div class="th-head">
    <div><h2>Nuestras terapias</h2><p class="lead" style="margin:14px 0 0">Cinco enfoques manuales que combinamos según lo que necesita tu cuerpo. Toca cada una para leer más.</p></div>
   </div>
+  <p class="swipe-hint" aria-hidden="true">Desliza para ver las cinco terapias →</p>
+  <div class="ther-m" aria-label="Terapias"></div>
   <div class="ther">
    <details id="fisioterapia" open>
     <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 21v-6l-2-3 3-6h4l3 4 4 1"/><circle cx="10" cy="3.5" r="1.5"/></svg></span><span><h3>Fisioterapia</h3><span class="sub">Terapia manual, preventiva y curativa</span></span></summary>
@@ -602,6 +627,14 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  nav.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
  const open=()=>{const h=location.hash.slice(1);let d=h&&document.getElementById(h);if(d&&d.tagName==='ARTICLE'){d=d.querySelector('details');if(d){d.open=true;d.closest('article').scrollIntoView()}}else if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
  window.addEventListener('hashchange',open);open();
+ (()=>{const box=document.querySelector('.ther-m');if(!box)return;
+  document.querySelectorAll('.ther details').forEach(d=>{const ph=d.querySelector('.body>.photo'),txt=d.querySelector('.body>div'),h=d.querySelector('summary h3'),sub=d.querySelector('summary .sub');
+   const c=document.createElement('article');c.className='tcard';
+   if(ph){const i=document.createElement('img');i.src=ph.tagName==='VIDEO'?ph.poster:ph.getAttribute('src');i.alt=ph.getAttribute('alt')||'';i.loading='lazy';c.appendChild(i)}
+   const inn=document.createElement('div');inn.className='tc-in';
+   inn.innerHTML='<h3>'+h.innerHTML+'</h3><span class="sub">'+(sub?sub.innerHTML:'')+'</span>';
+   const det=document.createElement('details');det.innerHTML='<summary><span class="more">Saber más</span></summary>';const full=txt.cloneNode(true);det.appendChild(full);inn.appendChild(det);c.appendChild(inn);box.appendChild(c)});
+  document.documentElement.classList.add('js-cards')})();
  const vids=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots button')];
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let cur=0,timer=null;
