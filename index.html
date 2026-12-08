@@ -279,6 +279,23 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  .sess-l .sess,.sess{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px calc(-1*max(5vw,18px)) 0;padding:0 max(5vw,18px) 8px;scrollbar-width:none}
  .sess .step{flex:0 0 72%;scroll-snap-align:start;background:light-dark(#FBEFE6,#3A2E3A);border-radius:22px;border-top:0;padding:20px}
 }
+
+.mob-sum,.mob-more,.sarr{display:none}
+@media(max-width:760px){
+ .mob-sum{display:block;margin:4px 0 6px}
+ .mob-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:500;color:var(--clay);cursor:pointer}
+ #nosotras:not(.open) .cols,#nosotras:not(.open) details.train{display:none}
+ #nosotras.open .mob-sum{display:none}
+ .swrap{position:relative}
+ .sarr{display:grid;place-items:center;position:absolute;z-index:3;width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer;transition:opacity .3s;filter:drop-shadow(0 1px 3px rgba(67,52,63,.55))}
+ .sarr svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+ .sarr.l{left:-12px}.sarr.r{right:-12px}
+ .sarr[hidden]{display:grid;opacity:0;pointer-events:none}
+ .swrap.t .sarr{top:calc((84vw - .84*2*max(5vw,18px)) * .375 - 22px + 4px)}
+ .swrap.s .sarr{top:calc(50% - 22px)}
+ .swrap.s .sarr{width:34px;height:34px;border-radius:50%;background:rgba(67,52,63,.55);filter:none}.swrap.s .sarr svg{width:18px;height:18px}.swrap.s .sarr.l{left:-6px}.swrap.s .sarr.r{right:-6px}
+ .sess{scroll-padding-inline:max(5vw,18px)}
+}
 </style>
 </head>
 <body>
@@ -351,6 +368,8 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
    <figure class="person"><img src="img/maria-teresa.jpg" alt="Maria Teresa Chao Pérez sonriendo en la sala de tratamiento" width="520" height="520" loading="lazy"><figcaption><h3>Maria Teresa Chao Pérez</h3><small>Fisioterapeuta y osteópata · colegiada 1325</small></figcaption></figure>
    <figure class="person"><img src="img/eugenia.jpg" alt="Eugenia Mongil López de pie junto a la camilla" width="520" height="520" loading="lazy"><figcaption><h3>Eugenia Mongil López</h3><small>Fisioterapeuta y osteópata · colegiada 2027</small></figcaption></figure>
   </div>
+  <p class="mob-sum">Somos fisioterapeutas y osteópatas con más de veinte años de experiencia. Trabajamos con <strong>terapia manual</strong> y un abordaje <strong>integral</strong> del cuerpo, sin protocolos estándar: cada tratamiento se adapta a ti.</p>
+  <button type="button" class="mob-more" aria-expanded="false">Saber más <span aria-hidden="true">+</span></button>
   <div class="cols">
    <p>Nuestro trabajo se apoya fundamentalmente en la <strong>terapia manual</strong> mediante un abordaje <strong>integral</strong> del cuerpo. No realizamos protocolos estándares de tratamiento sino que aplicamos, en cada caso, las herramientas técnicas necesarias y la <strong>experiencia clínica desarrollada durante más de veinte años</strong>.</p>
    <p>Entendemos la intervención terapéutica como una forma de mejorar nuestra calidad de vida en todo su conjunto. Se trata de <strong>prevenir, tratar y mantener la salud y el bienestar</strong> de las personas con y sin patología.</p>
@@ -377,7 +396,6 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
   <div class="th-head">
    <div><h2>Nuestras terapias</h2><p class="lead" style="margin:14px 0 0">Cinco enfoques manuales que combinamos según lo que necesita tu cuerpo. Toca cada una para leer más.</p></div>
   </div>
-  <p class="swipe-hint" aria-hidden="true">Desliza para ver las cinco terapias →</p>
   <div class="ther-m" aria-label="Terapias"></div>
   <div class="ther">
    <details id="fisioterapia" open>
@@ -640,6 +658,14 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
    inn.innerHTML='<h3>'+h.innerHTML+'</h3><span class="sub">'+(sub?sub.innerHTML:'')+'</span>';
    const det=document.createElement('details');det.innerHTML='<summary><span class="more">Saber más</span></summary>';const full=txt.cloneNode(true);det.appendChild(full);inn.appendChild(det);c.appendChild(inn);box.appendChild(c)});
   document.documentElement.classList.add('js-cards')})();
+ (()=>{const n=document.getElementById('nosotras'),b=n&&n.querySelector('.mob-more');if(b)b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Ver menos ':'Saber más ';b.lastElementChild.textContent=o?'−':'+';if(!o)n.scrollIntoView()})})();
+ const arrows=(el,k)=>{if(!el)return;const w=document.createElement('div');w.className='swrap '+k;el.parentNode.insertBefore(w,el);w.appendChild(el);
+  const mk=(c,d,lab)=>{const a=document.createElement('button');a.type='button';a.className='sarr '+c;a.setAttribute('aria-label',lab);a.innerHTML='<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';w.appendChild(a);return a};
+  const L=mk('l','M15 5l-7 7 7 7','Anterior'),R=mk('r','M9 5l7 7-7 7','Siguiente');
+  const step=()=>{const c=el.firstElementChild;return c?c.getBoundingClientRect().width+14:el.clientWidth*.8};
+  L.onclick=()=>el.scrollBy({left:-step(),behavior:'smooth'});R.onclick=()=>el.scrollBy({left:step(),behavior:'smooth'});
+  const upd=()=>{L.hidden=el.scrollLeft<8;R.hidden=el.scrollLeft+el.clientWidth>=el.scrollWidth-8};el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()};
+ arrows(document.querySelector('.ther-m'),'t');arrows(document.querySelector('.sess'),'s');
  const vids=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots button')];
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let cur=0,timer=null;
