@@ -225,7 +225,11 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  .slide:not(.aceite){object-position:100% 0;transform:scale(1.3);transform-origin:100% 0}
  .sess{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:760px){.ther .body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.ther .body{grid-template-columns:minmax(0,1fr);gap:0}
+ .ther .body>div{display:contents}.ther .body>div>*{order:2}.ther .body>.photo{order:1;margin:6px 0 16px}
+ #fisioterapia .body>div>:nth-child(-n+1),#osteopatia .body>div>:nth-child(-n+3),#craneosacral .body>div>:nth-child(-n+2),#posturologia .body>div>:nth-child(-n+3){order:0}
+ .mob-off{display:none}
+ .loc::before{display:none}}
  @media(max-width:900px){
  .loc,.loc .lead,.loc p,.loc h2,.info dt,.info dd{color:#2E2229;text-shadow:0 0 10px rgba(251,244,238,.95),0 0 3px rgba(251,244,238,.9)}
  .loc a{color:#7A3E3A}
@@ -297,7 +301,7 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
   <div>
    <h2>Gracias por visitarnos</h2>
    <p class="lead" style="margin-top:18px"><strong>Desde 2007 somos un centro especializado en fisioterapia manual, osteopatía, terapia craneosacral, inducción miofascial y posturología</strong>, en la ciudad de <strong>Málaga.</strong></p>
-   <p>Esperamos que encuentres aquí toda la información que necesites sobre nuestra manera de trabajar y de entender la terapia, así como sobre las técnicas que utilizamos en nuestros tratamientos.</p>
+   <p class="mob-off">Esperamos que encuentres aquí toda la información que necesites sobre nuestra manera de trabajar y de entender la terapia, así como sobre las técnicas que utilizamos en nuestros tratamientos.</p>
    <p>Acércate a <strong>Centro Mediterráneo</strong> y encontrarás una atención totalmente personalizada y con una importante experiencia clínica acumulada durante veinte años de dedicación.</p>
   </div>
   <figure class="wfig"><div class="wzoom"><img src="img/fachada.jpg" alt="Fachada de Centro Mediterráneo, con cristaleras verdes y el logotipo de las manos" width="1200" height="674" loading="lazy"></div><figcaption><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg><span>Nuestro centro en <b>Parque Mediterráneo</b></span></figcaption></figure>
@@ -606,7 +610,7 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  const auto=()=>{clearTimeout(timer);if(!calm)timer=setTimeout(()=>{show((cur+1)%vids.length);auto()},dur[cur])};
  dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);auto()}));
  if(calm){document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
- show(0);auto();
+ show(matchMedia('(max-width:900px)').matches?1:0);auto();
  const mb=document.getElementById('music'),au=document.getElementById('bgm');let fade=null;
  const ramp=(to,done)=>{clearInterval(fade);fade=setInterval(()=>{const d=to-au.volume;if(Math.abs(d)<.03){au.volume=to;clearInterval(fade);done&&done()}else au.volume=Math.max(0,Math.min(1,au.volume+Math.sign(d)*.03))},80)};
  mb.addEventListener('click',()=>{const on=mb.getAttribute('aria-pressed')!=='true';mb.setAttribute('aria-pressed',on);mb.setAttribute('aria-label',on?'Pausar música de fondo':'Activar música de fondo');
