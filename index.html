@@ -31,6 +31,12 @@ a{color:var(--clay)}
 .band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
 .lead{font-size:19px;color:var(--soft);max-width:62ch}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:400;white-space:nowrap}
+.callpill{display:inline-flex;align-items:stretch;min-height:48px;border-radius:999px;background:#43343F;color:#FBF4EE;overflow:hidden;white-space:nowrap}
+.callpill .cp-l{display:flex;align-items:center;padding:0 18px 0 24px;font-weight:500}
+.callpill a{display:flex;align-items:center;padding:0 18px;color:#FBF4EE;text-decoration:none;border-left:1px solid rgba(251,244,238,.28)}
+.callpill a:last-child{padding-right:24px}
+.callpill a:hover{background:rgba(251,244,238,.1)}
+@media(max-width:420px){.callpill{font-size:15px}.callpill .cp-l{padding:0 12px 0 18px}.callpill a{padding:0 12px}.callpill a:last-child{padding-right:18px}}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid currentColor}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
 /* header */
@@ -312,8 +318,7 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
   <p class="also">Inducción miofascial · Terapia craneosacral · Posturología y PNS</p>
   <p>Respetamos tu cuerpo, te ayudaremos a que cuides tu salud.</p>
   <div class="cta">
-   <a class="btn" href="tel:+34952173064">Pide cita · <span class="nw">952 17 30 64</span></a>
-   <a class="btn" href="tel:+34692048704">Móvil · <span class="nw">692 04 87 04</span></a>
+   <div class="callpill" role="group" aria-label="Pide cita por teléfono"><span class="cp-l">Pide cita</span><a href="tel:+34952173064">952 17 30 64</a><a href="tel:+34692048704">692 04 87 04</a></div>
    <a class="btn ghost" href="#terapias">Conoce las terapias</a>
   </div>
  </div>
