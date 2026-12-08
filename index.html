@@ -25,7 +25,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:24px}
-p{margin:0 0 1em}strong{font-weight:500}
+p{margin:0 0 1em}strong{font-weight:500;color:var(--ink)}
 a{color:var(--clay)}
 .wrap{max-width:1560px;margin:0 auto}
 .band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
@@ -39,28 +39,33 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 .mark{width:34px;height:34px;flex:none}
 .logo{display:flex;align-items:center;gap:10px;font-family:"DM Serif Display",serif;font-size:22px;color:var(--ink);text-decoration:none;white-space:nowrap}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-nav a{display:block;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:400}
+nav a{display:block;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:19px;font-weight:400}
+nav a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1180px){nav a{font-size:16px;padding:10px 8px}}
 nav a:hover{background:var(--bg2)}
 .menu{display:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-size:15px;min-height:44px;padding:0 18px;cursor:pointer}
 /* hero */
 .hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:center;overflow:hidden;background:#F3D2BC}
 .hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(240,196,170,.2),rgba(240,196,170,.2)),linear-gradient(90deg,rgba(251,244,238,.62) 0%,rgba(247,226,210,.45) 40%,rgba(240,205,182,.1) 68%,rgba(233,185,168,0) 100%),linear-gradient(0deg,rgba(227,179,166,.45) 0%,rgba(227,179,166,0) 40%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(240,196,170,.06),rgba(240,196,170,.06)),linear-gradient(90deg,rgba(251,244,238,.34) 0%,rgba(247,226,210,.18) 40%,rgba(240,205,182,0) 62%),linear-gradient(0deg,rgba(227,179,166,.18) 0%,rgba(227,179,166,0) 30%)}
 .slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;filter:sepia(.22) saturate(.9) brightness(1.04)}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;filter:sepia(.08) saturate(.97)}
 .slide.on{opacity:1}
+.slides{background:#F4DED0}.slide.aceite.on{opacity:.8}
 .dots{position:absolute;z-index:2;right:max(5vw,18px);bottom:84px;display:flex;gap:6px}
 .dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .dots button::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid #43343F;transition:background .3s}
 .dots button[aria-pressed=true]::before{background:#43343F}
 .hero .waves{position:absolute;z-index:1;left:0;right:0;bottom:-1px;width:100%;height:70px}
 .hero .txt{position:relative;z-index:2;padding:clamp(48px,8vh,90px) max(5vw,18px) clamp(80px,12vh,120px);padding-left:max(5vw,18px,calc((100vw - 1560px)/2));width:100%;color:#43343F}
-.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:1;color:#43343F;max-width:11ch;text-shadow:0 0 28px rgba(251,244,238,.75)}
+.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:1;color:#43343F;max-width:11ch;text-shadow:0 0 30px rgba(251,244,238,.9),0 0 8px rgba(251,244,238,.6)}
 .hero .txt p{text-shadow:0 0 14px rgba(251,244,238,.95),0 0 4px rgba(251,244,238,.8)}
+.hero .txt p.kick{margin:16px 0 0;font-family:"DM Serif Display",serif;font-size:clamp(24px,2.8vw,34px);line-height:1.15;color:#43343F;max-width:none}
+.hero .txt p.also{margin:6px 0 0;font-size:clamp(14px,1.4vw,16px);font-weight:500;letter-spacing:.02em;color:#43343F;max-width:none}
 .hero-mark{display:block;width:clamp(76px,9vw,112px);height:auto;margin-bottom:22px}
 .hero h1 em{font-style:normal;color:#7A4A4F}
 .hero p{font-size:clamp(18px,2vw,21px);max-width:44ch;margin:18px 0 28px;color:#563F4C}
-.hero .btn{background:#43343F;color:#FBF4EE}.hero .btn.ghost{background:transparent;color:#43343F;border-color:#43343F}
+.hero .btn{background:#43343F;color:#FBF4EE}.hero .btn.ghost{background:rgba(251,244,238,.6);backdrop-filter:blur(6px);color:#43343F;border-color:#43343F}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .ph,.slides{animation:breathe 2.4s ease-out both}
 @keyframes breathe{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
@@ -70,6 +75,10 @@ nav a:hover{background:var(--bg2)}
 .welcome .intro{align-items:center}
 .wfig{margin:0;position:relative}
 .wfig img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -34px rgba(67,52,63,.55)}
+.wzoom{overflow:hidden;border-radius:28px;box-shadow:0 30px 60px -34px rgba(67,52,63,.55);transform:translateZ(0)}
+.wzoom img{box-shadow:none!important;border-radius:0!important;animation:wz 22s ease-in-out infinite;transform-origin:50% 55%;will-change:transform}
+@keyframes wz{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){.wzoom img{animation:none}}
 .wfig figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;padding-left:4px;color:var(--clay);font-family:"DM Serif Display",serif;font-style:italic;font-size:19px}
 .wfig figcaption b{font-weight:400;font-style:normal;color:var(--ink)}
 .wfig figcaption::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
@@ -77,18 +86,18 @@ nav a:hover{background:var(--bg2)}
 .welcome .facts{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fact{background:var(--card);border-radius:22px;padding:22px}
+.fact{background:none;border-radius:0;padding:4px 0 4px 22px;border-left:1px solid rgba(184,106,90,.35)}
 .fact b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:34px;line-height:1.1;color:var(--clay)}
 .fact span{font-size:15px;color:var(--soft)}
 /* team */
 .alt{background:var(--bg2)}
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:34px 0}
-.person{margin:0;background:var(--card);border-radius:26px;padding:16px;display:flex;align-items:center;gap:22px}
+.person{margin:0;background:light-dark(#FBEFE6,#3A2E3A);border-radius:26px;padding:16px;display:flex;align-items:center;gap:22px}
 .person img{flex:none;width:clamp(120px,14vw,168px);height:auto;align-self:center;aspect-ratio:1/1;object-fit:cover;border-radius:20px;display:block}
 .person figcaption{padding:0}
 .person small{display:block;color:var(--soft);font-size:15px}
 .cols{columns:2 320px;column-gap:48px}.cols p{break-inside:avoid}
-details.train{margin-top:12px;background:var(--card);border-radius:20px;padding:4px 24px}
+details.train{margin-top:12px;background:light-dark(#FBEFE6,#3A2E3A);border-radius:20px;padding:4px 24px}
 details summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;list-style:none}
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";font-size:24px;font-weight:300;color:var(--clay);transition:transform .3s}
@@ -202,7 +211,7 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  .menu{display:inline-flex;align-items:center}
  nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);padding:10px max(5vw,18px) 18px;border-bottom:1px solid var(--line)}
  nav.open ul{display:flex}
- nav a{padding:12px 6px;font-size:17px}
+ nav a{padding:12px 6px;font-size:18px}
  .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft .brand{grid-column:1/-1}
  .posts{grid-template-columns:minmax(0,1fr)}
  .welcome .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -210,7 +219,7 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  .posts:has(details[open]) .post:has(details[open])>img{aspect-ratio:3/2}
  .sess-top>.photo{aspect-ratio:4/3!important}
  .intro,.gift,.loc-grid,.sess-top{grid-template-columns:minmax(0,1fr)}
- .hero::before{background:linear-gradient(0deg,rgba(251,244,238,.95) 0%,rgba(247,226,210,.85) 45%,rgba(240,205,182,.2) 80%)}
+ .hero::before{background:linear-gradient(0deg,rgba(251,244,238,.72) 0%,rgba(247,226,210,.45) 45%,rgba(240,205,182,0) 80%)}
  .hero{align-items:end}
  .sess{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -263,14 +272,16 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  <img class="ph" src="img/sala.jpg" alt="" width="1376" height="768" fetchpriority="high">
  <div class="slides" aria-hidden="true">
   <video class="slide on" src="vid/hero-mar.mp4" poster="vid/hero-mar.jpg" muted playsinline loop autoplay preload="auto"></video>
-  <video class="slide" src="vid/hero-aceite.mp4" poster="vid/hero-aceite.jpg" muted playsinline loop preload="auto"></video>
+  <video class="slide aceite" src="vid/hero-aceite.mp4" poster="vid/hero-aceite.jpg" muted playsinline loop preload="auto"></video>
  </div>
  <div class="dots" id="dots"><button type="button" aria-label="Ver vídeo del mar al atardecer" aria-pressed="true"></button><button type="button" aria-label="Ver vídeo de la sala de tratamiento" aria-pressed="false"></button></div>
  <svg class="waves" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 Q240 10 480 34 T960 34 T1440 34 V70 H0Z" fill="#E3B3A6" opacity=".55"/><path d="M0 50 Q260 32 560 50 T1120 48 T1440 50 V70 H0Z" style="fill:var(--bg)"/></svg>
  <div class="txt">
   <img class="hero-mark" src="img/logo-ciruela.png" alt="Logotipo de Centro Mediterráneo: dos manos dentro de un cuadrado redondeado" width="112" height="112">
   <h1>Centro <em>Mediterráneo</em></h1>
-  <p>Respetamos tu cuerpo y te ayudamos a que cuides tu salud con terapia manual, calma y una atención totalmente personalizada.</p>
+  <p class="kick">Fisioterapia y Osteopatía</p>
+  <p class="also">Inducción miofascial · Terapia craneosacral · Posturología y PNS</p>
+  <p>Respetamos tu cuerpo, te ayudaremos a que cuides tu salud.</p>
   <div class="cta">
    <a class="btn" href="tel:+34952173064">Pide cita · <span class="nw">952 17 30 64</span></a>
    <a class="btn" href="tel:+34692048704">Móvil · <span class="nw">692 04 87 04</span></a>
@@ -283,11 +294,11 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  <div class="wrap intro">
   <div>
    <h2>Gracias por visitarnos</h2>
-   <p class="lead" style="margin-top:18px">Desde 2007 somos un centro especializado en fisioterapia manual, osteopatía, terapia craneosacral, inducción miofascial y posturología, en la ciudad de Málaga.</p>
+   <p class="lead" style="margin-top:18px"><strong>Desde 2007 somos un centro especializado en fisioterapia manual, osteopatía, terapia craneosacral, inducción miofascial y posturología</strong>, en la ciudad de <strong>Málaga.</strong></p>
    <p>Esperamos que encuentres aquí toda la información que necesites sobre nuestra manera de trabajar y de entender la terapia, así como sobre las técnicas que utilizamos en nuestros tratamientos.</p>
-   <p>Acércate a Centro Mediterráneo y encontrarás una atención totalmente personalizada y con una importante experiencia clínica acumulada durante veinte años de dedicación.</p>
+   <p>Acércate a <strong>Centro Mediterráneo</strong> y encontrarás una atención totalmente personalizada y con una importante experiencia clínica acumulada durante veinte años de dedicación.</p>
   </div>
-  <figure class="wfig"><img src="img/fachada.jpg" alt="Fachada de Centro Mediterráneo, con cristaleras verdes y el logotipo de las manos" width="1200" height="674" loading="lazy"><figcaption><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg><span>Nuestro centro en <b>Parque Mediterráneo</b></span></figcaption></figure>
+  <figure class="wfig"><div class="wzoom"><img src="img/fachada.jpg" alt="Fachada de Centro Mediterráneo, con cristaleras verdes y el logotipo de las manos" width="1200" height="674" loading="lazy"></div><figcaption><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg><span>Nuestro centro en <b>Parque Mediterráneo</b></span></figcaption></figure>
  </div>
  <div class="wrap">
   <div class="facts">
@@ -307,21 +318,21 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
    <figure class="person"><img src="img/eugenia.jpg" alt="Eugenia Mongil López de pie junto a la camilla" width="520" height="520" loading="lazy"><figcaption><h3>Eugenia Mongil López</h3><small>Fisioterapeuta y osteópata · colegiada 2027</small></figcaption></figure>
   </div>
   <div class="cols">
-   <p>Nuestro trabajo se apoya fundamentalmente en la terapia manual mediante un abordaje integral del cuerpo. No realizamos protocolos estándares de tratamiento sino que aplicamos, en cada caso, las herramientas técnicas necesarias y la experiencia clínica desarrollada durante más de veinte años.</p>
-   <p>Entendemos la intervención terapéutica como una forma de mejorar nuestra calidad de vida en todo su conjunto. Se trata de prevenir, tratar y mantener la salud y el bienestar de las personas con y sin patología.</p>
-   <p>El cuerpo es un sistema de sistemas integrados y como tal lo abordamos, atendiendo tanto a los aspectos fisiológicos como emocionales, pues están íntimamente imbricados.</p>
-   <p>En este sentido también compartimos la necesidad y las ventajas de trabajar de forma interdisciplinar, esto es, estando en relación con otras y otros profesionales de la salud.</p>
-   <p>Estamos comprometidas con nuestro trabajo, por ello nos mantenemos en continua formación y actualizando permanentemente nuestros conocimientos.</p>
+   <p>Nuestro trabajo se apoya fundamentalmente en la <strong>terapia manual</strong> mediante un abordaje <strong>integral</strong> del cuerpo. No realizamos protocolos estándares de tratamiento sino que aplicamos, en cada caso, las herramientas técnicas necesarias y la <strong>experiencia clínica desarrollada durante más de veinte años</strong>.</p>
+   <p>Entendemos la intervención terapéutica como una forma de mejorar nuestra calidad de vida en todo su conjunto. Se trata de <strong>prevenir, tratar y mantener la salud y el bienestar</strong> de las personas con y sin patología.</p>
+   <p>El cuerpo es un sistema de <strong>sistemas integrados</strong> y como tal lo abordamos, atendiendo tanto a los aspectos fisiológicos como emocionales, pues están íntimamente imbricados.</p>
+   <p>En este sentido también compartimos la necesidad y las ventajas de trabajar de forma <strong>interdisciplinar</strong>, esto es, estando en relación con otras y otros profesionales de la salud.</p>
+   <p>Estamos comprometidas con nuestro trabajo, por ello nos mantenemos en <strong>continua formación</strong> y actualizando permanentemente nuestros conocimientos.</p>
   </div>
   <details class="train">
    <summary>Nuestra formación académica</summary>
    <ul>
-    <li>Diplomatura en Fisioterapia<span>Universidad de Málaga, Ciencias de la Salud. Promoción 1997-2000. Formación continuada en geriatría, traumatología, neurología, hidroterapia, acupuntura y nutrición.</span></li>
-    <li>Terapia manual osteopática: osteopatía estructural, visceral y craneal<span>Escuela de Osteopatía de Madrid. Promoción 2002-2007.</span></li>
-    <li>Terapia de Inducción Miofascial, método Andrzej Pilat<span>Promociones 2005-2007 y 2010.</span></li>
-    <li>Terapia Craneosacral<span>The Upledger Institute España. Años 2008 a 2011.</span></li>
-    <li>Posturología y PNS<span>Máster de posturología de la Universidad de Barcelona y Posturología Neurosensorial de la Escuela Superior de Posturología Villeneuve. Congresos de formación continuada en París, Madrid y Barcelona. Promociones 2015-2017, 2016-2018 y 2018-2020.</span></li>
-    <li>Formación en Flowmotion<span>Leo Fabre. Promoción 2019.</span></li>
+    <li><strong>Diplomatura en Fisioterapia</strong><span>Universidad de Málaga, Ciencias de la Salud. Promoción 1997-2000. Formación continuada en geriatría, traumatología, neurología, hidroterapia, acupuntura y nutrición.</span></li>
+    <li><strong>Terapia manual osteopática: osteopatía estructural, visceral y craneal</strong><span>Escuela de Osteopatía de Madrid. Promoción 2002-2007.</span></li>
+    <li><strong>Terapia de Inducción Miofascial, método Andrzej Pilat</strong><span>Promociones 2005-2007 y 2010.</span></li>
+    <li><strong>Terapia Craneosacral</strong><span>The Upledger Institute España. Años 2008 a 2011.</span></li>
+    <li><strong>Posturología y PNS</strong><span>Máster de posturología de la Universidad de Barcelona y Posturología Neurosensorial de la Escuela Superior de Posturología Villeneuve. Congresos de formación continuada en París, Madrid y Barcelona. Promociones 2015-2017, 2016-2018 y 2018-2020.</span></li>
+    <li><strong>Formación en Flowmotion</strong><span>Leo Fabre. Promoción 2019.</span></li>
    </ul>
   </details>
  </div>
@@ -337,8 +348,8 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
     <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 21v-6l-2-3 3-6h4l3 4 4 1"/><circle cx="10" cy="3.5" r="1.5"/></svg></span><span><h3>Fisioterapia</h3><span class="sub">Terapia manual, preventiva y curativa</span></span></summary>
     <div class="body">
      <div>
-     <p>Según el Colegio de Fisioterapia, la fisioterapia es una disciplina de las Ciencias de la Salud que presta atención preventiva, curativa y de reinserción del individuo a la comunidad mediante el uso de medios físicos y manuales, con técnicas y modelos de tratamiento específicos. Está presente en hospitales, centros de salud, mutuas, gabinetes, centros deportivos, centros de mayores, colegios de educación especial, universidades y centros de investigación, orientando sus funciones tanto al individuo sano como al enfermo.</p>
-     <p>La fisioterapeuta es una profesional que ha dedicado muchos años de formación y estudio para poder aplicar, según su criterio y estilo profesional, diferentes abordajes terapéuticos.</p>
+     <p>Según el Colegio de Fisioterapia, la fisioterapia es una <strong>disciplina de las Ciencias de la Salud</strong> que presta atención preventiva, curativa y de reinserción del individuo a la comunidad mediante el uso de medios físicos y manuales, con técnicas y modelos de tratamiento específicos. Está presente en hospitales, centros de salud, mutuas, gabinetes, centros deportivos, centros de mayores, colegios de educación especial, universidades y centros de investigación, orientando sus funciones tanto al individuo sano como al enfermo.</p>
+     <p>La fisioterapeuta es una profesional que ha dedicado muchos años de formación y estudio para poder aplicar, según su criterio y estilo profesional, <strong>diferentes abordajes terapéuticos</strong>.</p>
      <p>En nuestro centro aplicamos la fisioterapia en su dimensión manual y solo usamos otro tipo de técnicas como ultrasonidos, punción seca o vendajes neuromusculares cuando lo consideramos oportuno.</p>
      </div>
      <img class="photo" src="img/fisioterapia.jpg" alt="Fisioterapeuta trabajando el hombro de una paciente sentada en una esterilla" loading="lazy">
@@ -348,8 +359,8 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
     <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5h8M7 9h10M8 13h8M9 17h6"/></svg></span><span><h3>Osteopatía</h3><span class="sub">Estructura, unidad y autocuración</span></span></summary>
     <div class="body">
      <div>
-     <p>La osteopatía es un método de tratamiento manual y natural que nació en EE. UU. a finales del siglo XIX y se ha extendido por todo el mundo por su eficacia para abordar trastornos corporales que la medicina clásica no era capaz de atender. Para nosotras ha sido la base que ha dado soporte a todo nuestro desarrollo posterior.</p>
-     <p>El objetivo siempre es el mismo: identificar, mediante el uso de las manos, las asimetrías y disfunciones del cuerpo, y crear con diferentes técnicas las mejores condiciones para facilitar el proceso de autocuración. Las técnicas se aplican a la estructura ósea, a la musculatura, a los tejidos blandos y a los órganos internos, buscando una correcta relación y funcionalidad entre ellos.</p>
+     <p>La osteopatía es un método de <strong>tratamiento manual y natural</strong> que nació en EE. UU. a finales del siglo XIX y se ha extendido por todo el mundo por su eficacia para abordar trastornos corporales que la medicina clásica no era capaz de atender. Para nosotras ha sido la base que ha dado soporte a todo nuestro desarrollo posterior.</p>
+     <p>El objetivo siempre es el mismo: identificar, mediante el uso de las manos, las asimetrías y disfunciones del cuerpo, y crear con diferentes técnicas las mejores condiciones para facilitar el proceso de autocuración. <strong>Las técnicas se aplican a la estructura ósea, a la musculatura, a los tejidos blandos y a los órganos internos</strong>, buscando una correcta relación y funcionalidad entre ellos.</p>
      <p>Su filosofía se basa en cuatro principios:</p>
      <ul>
       <li><strong>La estructura gobierna la función.</strong> Un pie plano altera la marcha, un intestino perezoso produce estreñimiento, una artrosis cervical produce dolor y mareos. Siempre una estructura alterada modifica la función fisiológica.</li>
@@ -365,9 +376,9 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
     <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6c4 0 4 4 9 4s5-4 9-4M3 12c4 0 4 4 9 4s5-4 9-4M3 18c4 0 4 3 9 3s5-3 9-3"/></svg></span><span><h3>Inducción miofascial</h3><span class="sub">Liberar las restricciones de la fascia</span></span></summary>
     <div class="body">
      <div>
-     <p>La fascia es el tejido conjuntivo que rodea todos los órganos del cuerpo (músculos, huesos, vísceras) de forma tridimensional, manteniéndolos en su posición y funcionamiento correctos.</p>
-     <p>Su recorrido es continuo: un cambio estructural en una zona puede generar restricciones a distancia, que afectan al aparato locomotor y a otros sistemas del organismo (respiratorio, digestivo, cardiovascular, nervioso). Esta «disfunción miofascial» puede deberse a traumatismos mecánicos o emocionales: golpes, caídas, cirugías, cicatrices, menstruaciones dolorosas, posturas inadecuadas o estrés. Sin tratar, lleva a dolor y a lesiones como contracturas, tendinitis o capsulitis.</p>
-     <p>La inducción miofascial evalúa y trata todo el sistema fascial para eliminar sus restricciones, equilibrar la función corporal y aliviar el dolor, con presiones sostenidas, posicionamientos específicos y estiramientos muy suaves.</p>
+     <p><strong>La fascia</strong> es el tejido conjuntivo que rodea <strong>todos los órganos del cuerpo</strong> (músculos, huesos, vísceras) de forma tridimensional, manteniéndolos en su posición y funcionamiento correctos.</p>
+     <p>Su recorrido es continuo: un cambio estructural en una zona puede generar restricciones a distancia, que afectan al aparato locomotor y a otros sistemas del organismo (respiratorio, digestivo, cardiovascular, nervioso). Esta <strong>«disfunción miofascial»</strong> puede deberse a traumatismos mecánicos o emocionales: golpes, caídas, cirugías, cicatrices, menstruaciones dolorosas, posturas inadecuadas o estrés. Sin tratar, lleva a dolor y a lesiones como contracturas, tendinitis o capsulitis.</p>
+     <p><strong>La inducción miofascial</strong> evalúa y trata todo el sistema fascial para eliminar sus restricciones, equilibrar la función corporal y aliviar el dolor, con presiones sostenidas, posicionamientos específicos y estiramientos muy suaves.</p>
      <p>Es especialmente eficaz en dolores de cuello y espalda, fibromialgia, tratamientos postquirúrgicos, cicatrices postquirúrgicas y postraumáticas, tendinitis, fascitis y disfunciones del sistema digestivo.</p>
      </div>
      <img class="photo" src="img/miofascial.jpg" alt="Manos aplicando una presión suave y sostenida sobre la zona lumbar" loading="lazy">
@@ -377,21 +388,21 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
     <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/></svg></span><span><h3>Terapia craneosacral</h3><span class="sub">Un tacto sutil que armoniza el ritmo del cuerpo</span></span></summary>
     <div class="body">
      <div>
-     <p>Es una técnica manual y sutil, basada en un gran entrenamiento de la percepción manual, para detectar y corregir los desequilibrios del sistema craneosacral que puedan causar disfunciones sensitivas, motoras o neurológicas.</p>
-     <p>El sistema craneosacral es un sistema de membranas y fluidos (el líquido cefalorraquídeo) que envuelve al cerebro y la médula espinal, y se continúa por todo el organismo a través del sistema membranoso-fascial. Por eso se relaciona con la salud y el bienestar del cuerpo entero.</p>
-     <p>Tiene un ritmo fisiológico propio, el Ritmo Respiratorio Primario, que se puede sentir tan claramente como el pulso o la respiración. La intervención terapéutica se dirige a armonizarlo.</p>
+     <p>Es una técnica manual y sutil, basada en un gran entrenamiento de la <strong>percepción manual</strong>, para detectar y <strong>corregir los desequilibrios del sistema craneosacral</strong> que puedan causar disfunciones sensitivas, motoras o neurológicas.</p>
+     <p>El sistema craneosacral es un sistema de <strong>membranas y fluidos</strong> (el líquido cefalorraquídeo) que envuelve al cerebro y la médula espinal, y se continúa por todo el organismo a través del sistema membranoso-fascial. Por eso se relaciona con la salud y el bienestar del cuerpo entero.</p>
+     <p>Tiene un ritmo fisiológico propio, el <strong>Ritmo Respiratorio Primario</strong>, que se puede sentir tan claramente como el pulso o la respiración. La intervención terapéutica se dirige a armonizarlo.</p>
      <p>Se utiliza para dolores de cabeza, de cuello y espalda, disfunciones de la ATM, cansancio crónico, dificultades de coordinación, escoliosis, fibromialgia, problemas oculares, depresión endógena, hiperactividad, problemas de concentración y disfunciones del sistema nervioso, entre otros trastornos físicos y psicológicos.</p>
      </div>
-     <video class="photo" src="vid/craneosacral.mp4" poster="vid/craneosacral.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Vídeo: la terapeuta sostiene con suavidad la cabeza de una paciente relajada" style="aspect-ratio:4/3;filter:saturate(.92)"></video>
+     <img class="photo" src="img/craneosacral.jpg" alt="La terapeuta sostiene con suavidad la cabeza de una paciente relajada en un tratamiento craneosacral" loading="lazy">
     </div>
    </details>
    <details id="posturologia">
     <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 6v9M8 9h8M9 22l3-7 3 7M3 22h18"/></svg></span><span><h3>Posturología y PNS</h3><span class="sub">Equilibrio, sentidos y postura</span></span></summary>
     <div class="body">
      <div>
-     <p>La posturología es una disciplina de las ciencias de la salud que estudia la regulación del Sistema Tónico Postural, sus alteraciones y su tratamiento: cómo el cuerpo mantiene su equilibrio dinámico consigo mismo y con su entorno (relación gravitacional, propioceptiva, neurosensorial y afectiva).</p>
-     <p>Supone un gran avance clínico porque integra lo aprendido hasta ahora y aporta una visión más completa al abordar los «captores sensoriales de información»: la visión, el aparato vestibular, los pies, la piel y la boca.</p>
-     <p>Su terapia manual, la PNS (Posturología Neurosensorial), realizada por fisioterapeutas y osteópatas, utiliza técnicas de neuroestimulación sensorial de última generación, con un tacto sutil y preciso de las estructuras vasculares y nerviosas que genera respuestas globales e inmediatas del organismo.</p>
+     <p>La posturología es una disciplina de las ciencias de la salud que estudia la regulación del <strong>Sistema Tónico Postural</strong>, sus alteraciones y su tratamiento: cómo el cuerpo mantiene su <strong>equilibrio dinámico</strong> consigo mismo y con su entorno (relación gravitacional, propioceptiva, neurosensorial y afectiva).</p>
+     <p>Supone un gran avance clínico porque integra lo aprendido hasta ahora y aporta una <strong>visión</strong> más completa al abordar los <strong>«captores sensoriales de información»</strong>: la visión, el <strong>aparato vestibular</strong>, <strong>los pies</strong>, <strong>la piel</strong> y <strong>la boca</strong>.</p>
+     <p>Su terapia manual, la <strong>PNS</strong> (Posturología Neurosensorial), realizada por fisioterapeutas y osteópatas, utiliza <strong>técnicas de neuroestimulación sensorial</strong> de última generación, con un tacto sutil y preciso de las estructuras vasculares y nerviosas que genera <strong>respuestas globales e inmediatas del organismo</strong>.</p>
      <p>Dentro de una posturología integrativa trabajamos en relación con otros profesionales formados en posturología: optometristas, oftalmólogos, podólogos, odontólogos, médicos, fisioterapeutas y osteópatas.</p>
      </div>
      <img class="photo" src="img/posturologia.jpg" alt="Valoración de la postura de un paciente de pie" loading="lazy">
@@ -411,11 +422,11 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
      <div class="step"><b>Escucha y exploración</b><p>Cada sesión empieza valorando cómo estás hoy y cómo has evolucionado.</p></div>
      <div class="step"><b>Historia clínica</b><p>Tu evolución queda registrada, lo que nos permite valorar todo tu proceso.</p></div>
      <div class="step"><b>Alrededor de una hora</b><p>No pagas por una hora de trabajo: pagas por un tratamiento profesional.</p></div>
-     <div class="step"><b>Siempre con cita</b><p>Trabajamos con cita previa. Te pedimos confirmarla 24 horas antes.</p></div>
+     <div class="step"><b>Mañanas y tardes</b><p>De lunes a viernes, de 9 a 14 h y de 16 a 21 h.</p></div>
     </div>
     <div class="first">
-     <b>Tu primera visita</b>
-     <p>Cuéntanos qué te pasa y desde cuándo. Si tienes informes médicos o pruebas de imagen, tráelos. Y ven con ropa cómoda: el resto lo hacemos juntas.</p>
+     <b>Siempre con cita previa</b>
+     <p>Trabajamos siempre con cita previa. <strong>Será necesario confirmar las citas 24 horas antes.</strong></p>
      <a class="btn" href="tel:+34952173064">Reserva tu cita · <span class="nw">952 17 30 64</span></a>
     </div>
    </div>
@@ -514,8 +525,8 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
  <div class="wrap gift">
   <div>
    <h2>¿Te gustaría regalar bienestar?</h2>
-   <p class="lead" style="margin-top:16px">Regala algo diferente, realmente necesario y beneficioso: una tarjeta regalo de Centro Mediterráneo.</p>
-   <p>Ayuda a tus seres queridos a sentirse mejor, previniendo o tratando sus molestias de la mejor manera posible, con una atención respetuosa, cuidada y profesional.</p>
+   <p class="lead" style="margin-top:16px">Regala algo diferente, realmente necesario y beneficioso: <strong>una tarjeta regalo de Centro Mediterráneo.</strong></p>
+   <p><strong>Ayuda a tus seres queridos a sentirse mejor</strong>, previniendo o tratando sus molestias de la mejor manera posible, con una atención respetuosa, cuidada y profesional.</p>
    <p>Si ya te has tratado con nosotras sabrás cómo nos tomamos en serio tu salud. Si aún no nos conoces, puedes confiar en nuestra trayectoria y formación clínica y académica de más de 20 años.</p>
    <p style="margin-top:24px"><a class="btn" href="tel:+34952173064">Pídela por teléfono · <span class="nw">952 17 30 64</span></a></p>
   </div>
@@ -538,7 +549,7 @@ footer details p{font-size:14px;max-width:80ch;color:#5B4652}
   <h2>Dónde estamos</h2>
   <div class="loc-grid">
    <div>
-    <p class="lead">En la barriada de Parque Mediterráneo, a pie de carretera, unos metros antes de llegar al Parque del Oeste. Un barrio muy agradable, rodeado de parques y con el paseo marítimo y el mar a nuestra espalda.</p>
+    <p class="lead">En la barriada de <strong>Parque Mediterráneo</strong>, a pie de carretera, unos metros antes de llegar al Parque del Oeste. Un barrio muy agradable, rodeado de parques y con el paseo marítimo y el mar a nuestra espalda.</p>
     <p><strong>En coche:</strong> es fácil aparcar en las inmediaciones.</p>
     <p><strong>En autobús:</strong> las líneas 7 y 15 te dejan enfrente. Puedes bajar en la parada justo antes del local (Restaurante El Envero) o en la de justo después, antes de la cuesta del Parque del Oeste.</p>
     <div class="cta" style="margin-top:24px">
